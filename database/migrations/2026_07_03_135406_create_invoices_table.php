@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('invoices', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('penawaran_id')->unique()->constrained('penawarans')->cascadeOnDelete();
+            $table->string('nomor_invoice')->unique();
+            $table->date('tanggal_invoice');
+            $table->decimal('total_tagihan', 15, 2);
+            $table->enum('status', ['Belum Dibayar', 'Lunas'])->default('Belum Dibayar');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('invoices');
+    }
+};
